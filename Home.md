@@ -1,1 +1,1 @@
-Welcome to the reference-framework wiki!
+https://github.com/crowdrec/reference-framework/wiki/DATA-MODEL
