@@ -1,1 +1,1 @@
-https://github.com/crowdrec/reference-framework/wiki/DATA-MODEL
+* [Data Model](https://github.com/crowdrec/reference-framework/wiki/DATA-MODEL)
