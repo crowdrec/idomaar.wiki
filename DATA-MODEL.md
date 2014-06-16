@@ -27,9 +27,13 @@ webpage    2201    [title#{(The Newyork Times)},url#{(http://www.nytimes.com)},g
 webpage    2202    [title#{(BBC)},url#{(http://www.bbc.co.uk)},genres#{(news)}]    []
 
 person    3001    [gender#{(male)},name#{(Leonardo Di Caprio)}]    []
+
 person    3002    [gender#{(female)},name#{(Cate Blanchett)}]    []
+
 person    3003    [gender#{(male)},name#{(James Cameron)}]    []
+
 person    3004    [gender#{(female)},name#{(Kate Winslet)}]    []
+
 person    3005    [gender#{(female)},name#{(Patricia Highsmith)}] []
 
 ## Relations
