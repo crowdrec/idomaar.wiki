@@ -14,9 +14,9 @@ user    1002    []    []
 
 movie    2001    [genres=drama,action::title=The aviator]    [actor=(person:3002),(person:3001)]
 
-movie     2002    [title=Titanic::genres=comedy:format=HD]     [actor:(person:3001),(person:3004)},director=(person:3003),alias=(movie:2005)]
+movie     2002    [title=Titanic::genres=comedy::format=HD]     [actor:(person:3001),(person:3004)},director=(person:3003),alias=(movie:2005)]
 
-movie     2005    [title=Titanic,genres=comedy,format=SD]     [actor=(person:3001),(person:3004)},director=(person:3003),alias=(movie:2002)]
+movie     2005    [title=Titanic,genres=comedy::format=SD]     [actor=(person:3001),(person:3004)},director=(person:3003),alias=(movie:2002)]
 
 movie    2007    [title=Talented Mr Ripley]    [basedon=(book:2101)]
 
