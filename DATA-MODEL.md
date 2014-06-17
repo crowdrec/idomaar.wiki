@@ -55,3 +55,11 @@ RATING    100003    1394616069000    [rating=5]    [subject=(user:1001)},object=
 RATING    100004    1394616069000    [rating=3]    [subject=(user:1001)},object=(item:2002)]
 
 RATING    100005    1394616069000    [rating=4.5]    [subject=(user:1002)},object=(item:2002)]
+
+## Streams
+* Every information should have an explicit timestamp (e.g. The timestamp of entites defines the creation time or the time the entity is mentioned for the first time.
+* Algorithms should be able to handle implicitly created entities, that means entities that are mentioned in relations. This is important to start at any position of a stream while replaying a recorded stream.
+
+### unclear 
+* What is the syntax for defining entity/relation attributes; is it csv? Can I use a stardard csv parser?
+ 
