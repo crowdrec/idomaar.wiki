@@ -1,65 +1,57 @@
-The data container contains all datasets available in the reference framework. A dataset will be represented by a set of *entities* and *relations*
+The data container contains all datasets available in the reference framework. A dataset will be represented by a multi-graph a set of nodes "*entities*" and edges "*relations*
+The multi-graph structure allows the efficient representation of any relation between entities.
+The data model supports complex annotations for nodes and edges stored as JSON objects.
+In order to support temporal changes (e.g, in stream-based scenarios), every node and edges is annotated with a timestamp.
 
 ## Entities
-An *entity* will have:
-* a type (e.g., movie, book, person),
-* an ID
-* a set of properties (e.g., the genre of the movie: "comedy")
-* a set of linked entities (e.g., the actor of the movie: the 'person' entity "Tom Cruise"), that can be seen as "particular" properties.
+An *entity* will have 5 attributes:
+* a `type` (e.g., movie, book, person), stored as a `string`.
+* an `ID`, stored as a `string`.
+* a timestamp, stored as a long value based on the Unix epoch time. The timestamp defines when the entity has been created.
 
-### example
-user    1001    [gender=male::city=Barcelona::startts=1394615113000]    []
-
-user    1002    []    []
-
-movie    2001    [genres=drama,action::title=The aviator]    [actor=(person:3002),(person:3001)]
-
-movie     2002    [title=Titanic::genres=comedy::format=HD]     [actor:(person:3001),(person:3004)},director=(person:3003),alias=(movie:2005)]
-
-movie     2005    [title=Titanic,genres=comedy::format=SD]     [actor=(person:3001),(person:3004)},director=(person:3003),alias=(movie:2002)]
-
-movie    2007    [title=Talented Mr Ripley]    [basedon=(book:2101)]
-
-book    2101    [title=Talented Mr Ripley,year=1955]    [author=(person:3005)]
-
-webpage    2201    [title=The Newyork Times,url=http://www.nytimes.com,genres=news]    []
-
-webpage    2202    [title=BBC,url=http://www.bbc.co.uk,genres=news]    []
-
-person    3001    [gender=male,name=Leonardo Di Caprio]    []
-
-person    3002    [gender=female,name=Cate Blanchett]    []
-
-person    3003    [gender=male,name=James Cameron]    []
-
-person    3004    [gender=female,name=Kate Winslet]    []
-
-person    3005    [gender=female,name=Patricia Highsmith] []
+* a set of `properties` (e.g., the `genre` of an movie: `comedy`), stored as a JSON-formatted string
+* a set of `linked-entities` (e.g., the actor of the movie: the `person` entity "Tom Cruise"), stored as a JSON-formatted string. The linked-entities typically consist of a list of entities defined by the entity type and the entity ID.
 
 ## Relations
-A *relation* will have:
-* a type (e.g., view, ratings,...),
-* an ID
-* a timestamp
-* a set of properties (e.g., the location where the rating was given: "home")
-* a set of linked entities (e.g., the user who expressed the rating and the related item), that can be seen as "particular" properties.
+A *relation* will have 5 attributes:
+* a `type` of the relation (e.g., has-rated), stored as a `string`.
+* an `ID`, stored as a `string`.
+* a timestamp, stored as a long value based on the Unix epoch time. The timestamp defines when the relation has been created.
+* a set of `properties` (e.g, the rating values the user has assigned to an item), stored as a JSON-formatted string
+* a set of `linked-entities` (e.g., the user and the movie that are connected by the rating edge), stored as a JSON-formatted string. The linked-entities typically consist of a list of entities defined by the entity type and the entity ID.
 
-###example
+## Remarks
+Every `entity` and every `relation` must have a `type` and an `ID`.
+`Timestamp`, `properties`, and `linked-entities` are optional attributes. Missing values are indicates by empty fields (empty strings).
 
-WEBPAGE_VIEW    100001    1394616069000    [view_length_seconds=300,subject_cookie=1001_1,location=Barcelona,home]    [subject=(user:1001),object=(item:2201)]
+## Data file structure
+The entities and relations are stored in a 5 column tab separated value file (TSV).
+`entityType <TAB> entityID <TAB> timestamp <TAB> properties  <TAB> linked-entities`
+`relationType <TAB> relationID <TAB> timestamp <TAB> properties  <TAB> linked-entities`
 
-WEBPAGE_VIEW    100002    1394616069000    [view_length_seconds=180,subject_cookie=1002_1]    [subject=(user:1002),object=(item:2202)]
+## example data file
+We define three entities. The entities have the type `person`. The properties `name` and `gender` are defined in the 4th column. The column `linked-entities` is empty.
+`person <TAB> 3001<TAB> <TAB> {gender:"male",name:"Travolta, John"} <TAB>`
+`person <TAB> 3004<TAB> <TAB> {gender:"male",name:"Jackson, Samuel"} <TAB>`
+`person <TAB> 3003<TAB> <TAB> {gender:"male",name="Tarantino, Quentin"}`
 
-RATING    100003    1394616069000    [rating=5]    [subject=(user:1001)},object=(item:2001)]
+We define a movie related to the previously defined persons.
+`movie<TAB>2202<TAB>129121892189<TAB>{title:"Pulp Fiction",year:"1994"}<TAB>{actors:["person:3001","person:3004"],director:"person:3003"}`
 
-RATING    100004    1394616069000    [rating=3]    [subject=(user:1001)},object=(item:2002)]
+We define a user.
+`user<TAB>1002<TAB>129121892189<TAB>{twitterId:"177651718",gender:"female",city:"Barcelona"} <TAB>`
 
-RATING    100005    1394616069000    [rating=4.5]    [subject=(user:1002)},object=(item:2002)]
+We define that the user has explicitly rated the movie.
+`rating.explicit <TAB> 1001 <TAB> 129121892189 <TAB> {rating:5} <TAB> {subject:"user:1002",object:"movie:2202"}`
 
-## Streams
-* Every information should have an explicit timestamp (e.g. The timestamp of entites defines the creation time or the time the entity is mentioned for the first time.
-* Algorithms should be able to handle implicitly created entities, that means entities that are mentioned in relations. This is important to start at any position of a stream while replaying a recorded stream.
+## Typical scenarios
+### Static datasets
+If the data model is used for representing a static dataset do not providing information about timestamps, the 3rd column in the TSV file will be empty.
+### Streams
+In stream-based scenarios the timestamp is important for re-playing recorded streams. Entities or relations do not have a timestamp are known at any time. That means that these entities have been created before the start of the stream.
 
-### unclear 
-* What is the syntax for defining entity/relation attributes; is it csv? Can I use a stardard csv parser?
- 
+## Importing the data files
+Since the file structure relies on tab-separated values (TSV/CSV) and JSON standard parsers can be used for reading the data files.
+In order to import the data with `JAVA` the [Apache Commons CSV project http://commons.apache.org/proper/commons-csv/] can be used.
+
+*Limitations:*  In order to ensure that the columns in the file can be properly separated, tab-characters in text fields must be protected/escaped. Most csv parsers support `quoting` and `escaping`.
