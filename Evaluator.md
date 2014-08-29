@@ -43,10 +43,12 @@ There exist a variety of quality metrics. Criteria for classifying metrics are:
 In the framework we focus on user-centric metrics.
 
 * Metrics for sets (binary relevance assignments)
+
 ** Precision
 ** Recall
 ** Accuracy
 ** Fallout, Coverage
+
 * Metrics for sorted lists (binary relevance assignments)
 ** Precision@N
 ** Recall@N
