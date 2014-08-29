@@ -17,7 +17,7 @@ A *relation* will have 5 attributes:
 * a `type` of the relation (e.g., has-rated), stored as a `string`.
 * an `ID`, stored as a `string`.
 * a timestamp, stored as a long value based on the Unix epoch time. The timestamp defines when the relation has been created.
-* a set of `properties` (e.g, the rating values the user has assigned to an item), stored as a JSON-formatted string
+* a set of `properties` (e.g, the rating values the user has assigned to an item), stored as a JSON-formatted string. JSON is to be formatted according to the Standard JSON rules, using double quotes for strings
 * a set of `linked-entities` (e.g., the user and the movie that are connected by the rating edge), stored as a JSON-formatted string. The linked-entities typically consist of a list of entities defined by the entity type and the entity ID.
 
 ## Remarks
@@ -54,4 +54,6 @@ In stream-based scenarios the timestamp is important for re-playing recorded str
 Since the file structure relies on tab-separated values (TSV/CSV) and JSON standard parsers can be used for reading the data files.
 In order to import the data with `JAVA` the [Apache Commons CSV project http://commons.apache.org/proper/commons-csv/] can be used.
 
-*Limitations:*  In order to ensure that the columns in the file can be properly separated, tab-characters in text fields must be protected/escaped. Most csv parsers support `quoting` and `escaping`.
+*Limitations:*  
+* In order to ensure that the columns in the file can be properly separated, tab-characters in text fields must be protected/escaped. Most csv parsers support `quoting` and `escaping`.
+* LF and CR characters cannot be used, since a line-based data-format is used
