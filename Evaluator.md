@@ -42,26 +42,28 @@ There exist a variety of quality metrics. Criteria for classifying metrics are:
 * scalability, variance of the measured scores
 In the framework we focus on user-centric metrics.
 
-* Metrics for sets (binary relevance assignments)
+### Metrics for sets (binary relevance assignments)
+* Precision
+* Recall
+* Accuracy
+* Fallout, Coverage
 
-** Precision
-** Recall
-** Accuracy
-** Fallout, Coverage
+### Metrics for sorted lists (binary relevance assignments)
+* Precision@N
+* Recall@N
+* MAP (Mean Average Precision)
+* ARP (Average Rank Position)
+* MRR (Mean Reciprocal Rank)
 
-* Metrics for sorted lists (binary relevance assignments)
-** Precision@N
-** Recall@N
-** MAP (Mean Average Precision)
-** ARP (Average Rank Position)
-** MRR (Mean Reciprocal Rank)
-* Metrics for sorted lists (multi-graded relevance assignments)
-** nDCG (normalized Discounted Cumulated Gain
-* Error metrics / numeric value prediction
-** MAE
-** RMSE 
-** MSE
-* Non-user centric metrics
-** coverage. Recommended items
-** Shannon Entropy. Similar but better than coverage
-** Category diversity. Average number of different recommended categories
+### Metrics for sorted lists (multi-graded relevance assignments)
+* nDCG (normalized Discounted Cumulated Gain
+
+### Error metrics / numeric value prediction
+* MAE
+* RMSE 
+* MSE
+
+### Non-user centric metrics
+* coverage. Recommended items
+* Shannon Entropy. Similar but better than coverage
+* Category diversity. Average number of different recommended categories
