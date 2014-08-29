@@ -35,16 +35,22 @@ In this page we descripe the messages that can be sent by the orchestrator (ORC)
 `dataInput_pathX` is  the name of the filenames containing the data (entities and relations)
 
 *CPE => ORC:* The CPE replies either with `OK` (success) or `KO` (unsuccessful).
+
 `OK` (`KO`) 
+
 ### Train recommender algorithm
 *ORC => CPE:* The ORC commands the CPE to train the recommendation algorithm
+
 `TRAIN`
 
 *CPE => ORC:* The CPE replies either with `OK` (success) or `KO` (unsuccessful).
+
 `OK` (`KO`)
+
 ### Request for recommendation
 *ORC => CPE:* The ORC requests recommendation for some entities
 `RECOMMEND #RECOMLEN ENTITY1 ENTITY2 ENTITY3...`
 
 *CPE -> ORC:* The CPE replies with a `OK` (or `KO`) followed (in the case of success) by with an array of messages, each one containing the recommendation output 
+
 `OK RECOMM_OUTPUT_ENTITY1 RECOMM_OUTPUT_ENTITY2`
