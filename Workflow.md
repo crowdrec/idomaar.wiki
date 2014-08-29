@@ -24,10 +24,14 @@ In this page we descripe the messages that can be sent by the orchestrator (ORC)
 ## Messages
 ### CPE booting
 *CPE => ORC:* The CPE notifies the ORC once the boot completes. The following message is send (e.g. stored in `cmd_out.msg`):
+
 `READY`
+
 ### ORC shutdown
 *ORC => CPE:* The ORC commands the CPE to shutdown
+
 `STOP`
+
 ### Read input data
 *ORC => CPE*: The ORC sends the data set to the CPE
 `READ_INPUT dataInput_path1 dataInput_path2 ... dataInput_pathN`
