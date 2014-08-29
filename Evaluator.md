@@ -15,7 +15,8 @@ The computing environment must generate an output that can be processed by the e
 Consequently, the recommendation output should contain any information required by the evaluator, which mainly depends on: 
 * The recommendation task
 * The evaluation strategy (recommend only from test set, recommend all items, ranking based on `1 + n` random, etc.)
-* The metric to compute. 
+* The metric to compute.
+
 ## Recommendation tasks
 A recommender system can be designed to accomplish different recommendation tasks. Among the others, we focus on typical recommendation tasks.
 
