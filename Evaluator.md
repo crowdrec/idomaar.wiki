@@ -30,7 +30,7 @@ This is similar to predict the `n` most relevant entities, if the first `n` enti
 If true numeric relevance scores for entities are available, the NDCG-score can be used for measuring the prediction quality.
 
 ### Entity-to-entity affinity prediction.
-It estimates the appeal among two entities. As an example, the estimate of the rating of a certain user for a given item belongs to this task. The appeal is meant to be a numeric value. This task is typically evaluated using the Mean-Average Error (MAE) or the Root-Mean-Squared Error (NDCG)
+It estimates the appeal among two entities. As an example, the estimate of the rating of a certain user for a given item belongs to this task. The appeal is meant to be a numeric value. This task is typically evaluated using the Mean-Average Error (MAE) or the Root-Mean-Squared Error (RMSE)
 
 Additional tasks might be analyzed in later stages of the project.
 ## Quality Metrics
