@@ -12,6 +12,7 @@ Shared folders are used for exchanging data and control commands. There are thre
 
 ## socket-based communication.
 For simulating streams, data for the recommendation server can also be provided in a stream.
+Supported methods are zeromq (http://zeromq.org/) and http.
 
 ## Mixtures
 Since the transfer of huge dataset using sockets in inefficient, the initial (typically large) dataset can be provided by using shared folders.
