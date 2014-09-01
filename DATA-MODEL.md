@@ -44,19 +44,6 @@ We define a user.
 We define that the user has explicitly rated the movie.
 `rating.explicit <TAB> 1001 <TAB> 129121892189 <TAB> {rating:5} <TAB> {subject:"user:1002",object:"movie:2202"}`
 
-## Typical scenarios
-### Static datasets
-If the data model is used for representing a static dataset do not providing information about timestamps, the 3rd column in the TSV file will be empty.
-### Streams
-In stream-based scenarios the timestamp is important for re-playing recorded streams. Entities or relations do not have a timestamp are known at any time. That means that these entities have been created before the start of the stream.
-
-## Importing the data files
-Since the file structure relies on tab-separated values (TSV/CSV) and JSON standard parsers can be used for reading the data files.
-In order to import the data with `JAVA` the [Apache Commons CSV project ](http://commons.apache.org/proper/commons-csv/) can be used.
-
-*Limitations:*  
-* In order to ensure that the columns in the file can be properly separated, tab-characters in text fields must be protected/escaped. Most csv parsers support `quoting` and `escaping`.
-* LF and CR characters cannot be used, since a line-based data-format is used
 
 
 ## Output format
@@ -72,3 +59,19 @@ The recommendations for each request are stored in one line. Each line consists 
 * *linked_entities*, the predicted recommendations might annotated with a score, a JSON-formatted `string`, e.g., `[{"id":"movie:2001","rating":3.8,"rank":3}, {"id":"movie:2002","rating":4.3,"rank":1}, {"id":"movie:2003","rating":4,"rank":2,"explanation":{"reason":"you like","entity":"movie:2004"}}]`
 
 In order to minimize the overhead when benchmarking recommender algorithms, the output format might simplified to match the interface of the evaluator (e.g. [RiVal project](https://github.com/recommenders/rival/) )
+
+
+## Typical scenarios
+### Static datasets
+If the data model is used for representing a static dataset do not providing information about timestamps, the 3rd column in the TSV file will be empty.
+### Streams
+In stream-based scenarios the timestamp is important for re-playing recorded streams. Entities or relations do not have a timestamp are known at any time. That means that these entities have been created before the start of the stream.
+
+## Importing the data files
+Since the file structure relies on tab-separated values (TSV/CSV) and JSON standard parsers can be used for reading the data files.
+In order to import the data with `JAVA` the [Apache Commons CSV project ](http://commons.apache.org/proper/commons-csv/) can be used.
+
+*Limitations:*  
+* In order to ensure that the columns in the file can be properly separated, tab-characters in text fields must be protected/escaped. Most csv parsers support `quoting` and `escaping`.
+* LF and CR characters cannot be used, since a line-based data-format is used
+
