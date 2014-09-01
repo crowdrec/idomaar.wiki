@@ -50,7 +50,7 @@ We define that the user has explicitly rated the movie.
 The recommender algorithms should provide the recommendations in the TSV/JSON format that is similar to the format used for the input data.
 The recommendations for each request are stored in one line. Each line consists of 6 columns, separated by a <TAB> character.
 
-### The field in the output
+### The columns in output files
 * *subject_etype*, a `string`, e.g., `user` 
 * *subject_eid*, a `string`, e.g., `1001` 
 * *request_timestamp*, a `long` value based on the Unix epoch time format, e.g., `1404910899`
