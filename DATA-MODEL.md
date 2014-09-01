@@ -52,8 +52,23 @@ In stream-based scenarios the timestamp is important for re-playing recorded str
 
 ## Importing the data files
 Since the file structure relies on tab-separated values (TSV/CSV) and JSON standard parsers can be used for reading the data files.
-In order to import the data with `JAVA` the [Apache Commons CSV project http://commons.apache.org/proper/commons-csv/] can be used.
+In order to import the data with `JAVA` the [Apache Commons CSV project ](http://commons.apache.org/proper/commons-csv/) can be used.
 
 *Limitations:*  
 * In order to ensure that the columns in the file can be properly separated, tab-characters in text fields must be protected/escaped. Most csv parsers support `quoting` and `escaping`.
 * LF and CR characters cannot be used, since a line-based data-format is used
+
+
+## Output format
+The recommender algorithms should provide the recommendations in the TSV/JSON format that is similar to the format used for the input data.
+The recommendations for each request are stored in one line. Each line consists of 6 columns, separated by a <TAB> character.
+
+### The field in the output
+* *subject_etype*, a `string`, e.g., `user` 
+* *subject_eid*, a `string`, e.g., `1001` 
+* *request_timestamp*, a `long` value based on the Unix epoch time format, e.g., `1404910899`
+* *request_properties*, a JSON-formatted `string`, e.g., `{"device":["smartphone", "android"], "location":"home"}`
+* *recomm_properties*, a JSON-formatted `string`, e.g.,  `{ "explanation":"suggested by your close friends"}`
+* *linked_entities*, the predicted recommendations might annotated with a score, a JSON-formatted `string`, e.g., `[{"id":"movie:2001","rating":3.8,"rank":3}, {"id":"movie:2002","rating":4.3,"rank":1}, {"id":"movie:2003","rating":4,"rank":2,"explanation":{"reason":"you like","entity":"movie:2004"}}]`
+
+In order to minimize the overhead when benchmarking recommender algorithms, the output format might simplified to match the interface of the evaluator (e.g. [RiVal project](https://github.com/recommenders/rival/) )
