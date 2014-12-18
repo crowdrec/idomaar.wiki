@@ -27,7 +27,11 @@ Every `entity` and every `relation` must have a `type` and an `ID`.
 ## Data file structure
 The entities and relations are stored in a 5 column tab separated value file (TSV).
 `entityType <TAB> entityID <TAB> timestamp <TAB> properties  <TAB> linked-entities`
-`relationType <TAB> relationID <TAB> timestamp <TAB> properties  <TAB> linked-entities`
+`relationType <TAB> relationID <TAB> timestamp <TAB> properties  <TAB> linked-entities`   
+
+The end of file is marked with a line containing at least the first column set with "EOF".  
+EOF <TAB> 0 <TAB> 0 <TAB> {} <TAB> {}
+
 
 ## example data file
 We define three entities. The entities have the type `person`. The properties `name` and `gender` are defined in the 4th column. The column `linked-entities` is empty.
