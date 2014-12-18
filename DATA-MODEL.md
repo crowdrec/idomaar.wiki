@@ -26,11 +26,11 @@ Every `entity` and every `relation` must have a `type` and an `ID`.
 
 ## Data file structure
 The entities and relations are stored in a 5 column tab separated value file (TSV).
-`entityType <TAB> entityID <TAB> timestamp <TAB> properties  <TAB> linked-entities`
+`entityType <TAB> entityID <TAB> timestamp <TAB> properties  <TAB> linked-entities`   
 `relationType <TAB> relationID <TAB> timestamp <TAB> properties  <TAB> linked-entities`   
 
 The end of file is marked with a line containing at least the first column set with "EOF".  
-EOF <TAB> 0 <TAB> 0 <TAB> {} <TAB> {}
+`EOF <TAB> 0 <TAB> 0 <TAB> {} <TAB> {}`
 
 
 ## example data file
@@ -78,4 +78,3 @@ In order to import the data with `JAVA` the [Apache Commons CSV project ](http:/
 *Limitations:*  
 * In order to ensure that the columns in the file can be properly separated, tab-characters in text fields must be protected/escaped. Most csv parsers support `quoting` and `escaping`.
 * LF and CR characters cannot be used, since a line-based data-format is used
-
