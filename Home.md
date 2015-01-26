@@ -13,7 +13,8 @@ The computing environment consists of the code able to serve recommendation requ
 ## The orchestrator 
 Th orchestrator is in charge of controlling the stream of data sent to the computing environment in order to handle: batch bootstrapping, on-line data streaming, on-line recommendation request.
 
-## The evaluator consists of a splitting module and an evaluation module.
+## The evaluator
+The evaluator consists of a splitting module and an evaluation module.
 The *splitting module* separates the data into training and test sets.
 The *evaluation module* computes quality and performance metrics over the experiment output.
 Both modules will be described in more detail later.
