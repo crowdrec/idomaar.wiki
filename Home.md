@@ -2,6 +2,17 @@
 * [Orchestrator](https://github.com/crowdrec/reference-framework/wiki/ORCHESTRATOR)
 * [Evaluator](https://github.com/crowdrec/reference-framework/wiki/Evaluator)
 
+# Idomaar components
+Idomaar consists of: the orchestrator, the evaluator, the data container, and the computing enviroment.
+
+## The computing environment
+The computing environment consists of 
+
+## The orchestrator 
+Th orchestrator is in charge of controlling the stream of data sent to the computing environment in order to handle: batch bootstrapping, on-line data streaming, on-line recommendation request.
+
+## The evaluator consists of a splitting module and an evaluation module.
+
 # Idomaar evaluation process
 Idomaar allows evaluating recommendation tasks via a three-phase process: data splitting, data streaming, result evaluation.
 
@@ -13,7 +24,8 @@ In fact, entities and relations can be provided later to the computing environme
 Furthermore, a set of recommendation requests is created. Each request consists of the message to be sent to the computing environment (to request a recommendation) and the expected output (i.e., the groundtruth).
 
 ## Data streaming
-The data streaming consists of two main sequential tasks: computing environment bootstrapping and online evaluation.
-During the task **Computing environment bootstrapping**, the orchestrator sends the batch training data to the computing environment and waits for 
+The data streaming consists of two main sequential tasks: computing environment bootstrapping and on-line evaluation.
+During the task **Computing environment bootstrapping**, the orchestrator reads the batch training data and sends it to the computing environment and waits for computing environment to be ready to serve recommendation requests.
+During the task **on-line evaluation**, the orchestrator reads the additional entities and relations and streams them to the computing environment that has the opportunity to incremental updating (if it has the right capabilities) the recommendation algorithms. In a channel separated from entities and relations, the orchestrator 
 
 ## Result evaluation
