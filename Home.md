@@ -6,7 +6,9 @@
 Idomaar consists of: the orchestrator, the evaluator, the data container, and the computing enviroment.
 
 ## The computing environment
-The computing environment consists of 
+The computing environment consists of the code able to serve recommendation requests. The computing enviroments implements the recommendation algorithm to be experimented. The only requirements of the computing environment is to be able to connect to two publish-subscribe channels:
+* A **data streaming channel** - consisting in a **Kafka** connector - It is dedicated to receive the entities and relations forming the available knowledge (e.g., used to train the recommendation algorithm). It is a unidirectional channel, where data are streamed from the orchestrator to the computing environment.
+* A **control channel** - consisting in a **ZeroMQ** connector or, alternatively, a **HTTP** connector - dedicated to the exchange of control messages such as: the orchestrator sends a recommendation request, the computing environment notifies it is ready to serve recommendations, the computing environment replies to a recommendation request. Differently from the data streaming channel, the control channel is bidirectional.
 
 ## The orchestrator 
 Th orchestrator is in charge of controlling the stream of data sent to the computing environment in order to handle: batch bootstrapping, on-line data streaming, on-line recommendation request.
