@@ -15,11 +15,8 @@ Th orchestrator is in charge of controlling the stream of data sent to the compu
 
 ## The evaluator
 The evaluator consists of a splitting module and an evaluation module.
-
 The *splitting module* separates the data into training and test sets.
-
 The *evaluation module* computes quality and performance metrics over the experiment output.
-
 Both modules will be described in more detail later.
 
 ## Data container
@@ -50,5 +47,7 @@ The recommendation output contains all the information required later by the eva
 
 When all on-line streaming data have been streamed to the computing environment, the orchestrator notifies (through the control channel) the computing environment that the experiment has completed and waits for its acknoledge (through the control channel) to conclude the data streaming task.
 
+At the end of this phase, the computing environment can be shut down.
+
 ## Result evaluation
-The last phase consists in evaluating the output of the computing environment, both in terms of quality metrics (e.g., precision/recall, RMSE, etc.) and performance metrics (e.g., response time). This tasks processes the output of the computing environment stored by the orchestrator and generate a set experiment results.
+The last phase consists in evaluating the output of the computing environment, both in terms of quality metrics (e.g., precision/recall, RMSE, etc.) and performance metrics (e.g., response time). This phase processes the output of the computing environment stored by the orchestrator and generate a set experiment results.
