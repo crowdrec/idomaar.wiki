@@ -14,6 +14,12 @@ The computing environment consists of the code able to serve recommendation requ
 Th orchestrator is in charge of controlling the stream of data sent to the computing environment in order to handle: batch bootstrapping, on-line data streaming, on-line recommendation request.
 
 ## The evaluator consists of a splitting module and an evaluation module.
+The *splitting module* separates the data into training and test sets.
+The *evaluation module* computes quality and performance metrics over the experiment output.
+Both modules will be described in more detail later.
+
+## Data container
+The data container contains the dataset in accordance to the data model described in !!TBD!! In addition the data container can optionally store the split data prepared by the evaluator.
 
 # Idomaar evaluation process
 Idomaar allows evaluating recommendation tasks via a three-phase process: data splitting, data streaming, result evaluation.
