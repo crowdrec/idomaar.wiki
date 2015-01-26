@@ -15,8 +15,11 @@ Th orchestrator is in charge of controlling the stream of data sent to the compu
 
 ## The evaluator
 The evaluator consists of a splitting module and an evaluation module.
+
 The *splitting module* separates the data into training and test sets.
+
 The *evaluation module* computes quality and performance metrics over the experiment output.
+
 Both modules will be described in more detail later.
 
 ## Data container
@@ -27,14 +30,25 @@ Idomaar allows evaluating recommendation tasks via a three-phase process: data s
 
 ## Data splitting
 Data splitting creates the data required to run the experiment. An input dataset is processed and split into two main sets: batch training data and on-line streaming data.
+
 **Batch training data** is the set of entities and relations used to bootstrap the computing environment. It basically consists of all the data available to the computing environment for the initial training of the recommendation algorithm.
+
 **On-line streaming data** consists of a set of additional entities and relations, together with a list of recommendation requests to be tested. 
 In fact, entities and relations can be provided later to the computing environment (as they become available, e.g., the injection of new items). 
 Furthermore, a set of recommendation requests is created. Each request consists of the message to be sent to the computing environment (to request a recommendation) and the expected output (i.e., the groundtruth).
 
+Once this phase completes, the orchestrator starts the computing enviroment and waits for its acknoledge (though the control channel) once the ennviroment has been set up.
+
 ## Data streaming
 The data streaming consists of two main sequential tasks: computing environment bootstrapping and on-line evaluation.
-During the task **Computing environment bootstrapping**, the orchestrator reads the batch training data and sends it to the computing environment and waits for computing environment to be ready to serve recommendation requests.
-During the task **on-line evaluation**, the orchestrator reads the additional entities and relations and streams them to the computing environment that has the opportunity to incremental updating (if it has the right capabilities) the recommendation algorithms. In a channel separated from entities and relations, the orchestrator 
+
+In the fist task - **computing environment bootstrapping**- the orchestrator reads the batch training data and sends it to the computing environment (through the data streaming channel). At the end, the orchestrator notifies (through the control channel) the computing environment that the bootstrapping data are finished. This task completes when the computing environment has bootstrapped the recommendation algorithms and it is ready to serve recommendation requests; at the end of this process, the computing environment sends an acknoledge message to the orchestrator.
+
+During the task **on-line evaluation**, the orchestrator reads the additional entities and relations and streams them (through the data streaming channel) to the computing environment that has the opportunity to incremental update (if it has the right capabilities) the recommendation algorithms. In accordance to the recommendation requests created by the splitting module (during the phase _data splitting_) and the streaming strategy, the orchestrator sends the recommendation requests to the computing environment (through the control channel); the recommendation requests are served by the recommendation algorithm whose output is sent back to the orchestrator (through the control channel) and stored.
+
+The recommendation output contains all the information required later by the evaluator to compute both quality and performance metrics.
+
+When all on-line streaming data have been streamed to the computing environment, the orchestrator notifies (through the control channel) the computing environment that the experiment has completed and waits for its acknoledge (through the control channel) to conclude the data streaming task.
 
 ## Result evaluation
+The last phase consists in evaluating the output of the computing environment, both in terms of quality metrics (e.g., precision/recall, RMSE, etc.) and performance metrics (e.g., response time). This tasks processes the output of the computing environment stored by the orchestrator and generate a set experiment results.
