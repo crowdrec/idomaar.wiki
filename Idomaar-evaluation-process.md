@@ -12,7 +12,7 @@ Data splitting creates the data required to run the experiment. An input dataset
 In fact, entities and relations can be provided later to the computing environment (as they become available, e.g., the injection of new items). 
 Furthermore, a set of recommendation requests is created. Each request consists of the message to be sent to the computing environment (to request a recommendation) and the expected output (i.e., the groundtruth).
 
-Once this phase completes, the orchestrator starts the computing enviroment and waits for its acknoledge (though the control channel) once the ennviroment has been set up.
+At the end of this phase, the orchestrator starts the computing enviroment and waits for its acknoledge (though the control channel) notifying that the enviroment has been set up.
 
 # Data streaming
 The data streaming consists of two main sequential tasks: computing environment bootstrapping and on-line evaluation.
