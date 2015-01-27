@@ -16,10 +16,13 @@ Experimenting with Idomaar essentially means configuring a computing environment
 Th orchestrator is in charge of controlling the stream of data sent to the computing environment in order to handle: batch bootstrapping, on-line data streaming, on-line recommendation request.
 
 # The evaluator
-The evaluator consists of a splitting module and an evaluation module.
-The *splitting module* separates the data into training and test sets.
-The *evaluation module* computes quality and performance metrics over the experiment output.
-Both modules will be described in more detail later.
+The **Evaluator** is the component that contains the logic required to evaluate the recommendation algorithms. In particular, the evaluator is able to (i) split the dataset according to a certain evaluation strategy and (ii) compute the quality metrics on the results returned by the recommendation algorithm.
+
+The evaluator consists of two modules: 
+* the *splitting module* separates the data into training and test sets.
+* the *evaluation module* computes quality and performance metrics over the experiment output.
+
+The role of each module within the evaluation process is described in [evaluation process](Idomaar-evaluation-process).
 
 # Data container
 The data container contains the dataset in accordance to the data model described in [Data format](https://github.com/crowdrec/idomaar/wiki/DATA-FORMAT#data-model).
