@@ -15,7 +15,7 @@ Experimenting with Idomaar essentially means configuring a computing environment
 # The orchestrator 
 Th orchestrator is in charge of controlling the stream of data sent to the computing environment in order to handle: batch bootstrapping, on-line data streaming, on-line recommendation request, and collection of the recommendation output.
 
-** === << === TO BE UPDATED === >> === START ==> **
+### === << === TO BE UPDATED === >> === START ==>
 
 An example of workflow is:
 * the CE is booting (e.g., the OR started the virtual machine)
@@ -36,7 +36,7 @@ The implementation through files is straightforward and just requires simple fil
 * Publish/subscribe messaging paradigm. The communication according to the publish/subscribe pattern consists of a publisher that sends messages (not to specific receivers) and a subscriber that expresses its interest to certain categories/classes of messages, that we refer to as channels. Thus, the CE will be subscribed to a certain “channel C”, and the OR will be subscribed to a certain “channel O”. When the CE wants to notify the OR, it publishes a message into channel O; the OR will be listening to such channel and will receive the message. Similarly, when the OR wants to notify the CE, it publishes a message into channel C, that is listened by the CE.
 The implementation through the publish/subscribe paradigm is slightly less simple than the one through files. Many tools are available - such as Redis Pub/Sub and Apache ActiveMQ - with clients already implemented for most platforms.
 
-** === << === TO BE UPDATED === >> <== END === **
+### === << === TO BE UPDATED === >> <== END ===
 
 # The evaluator
 The **Evaluator** is the component that contains the logic required to evaluate the recommendation algorithms. In particular, the evaluator is able to (i) split the dataset according to a certain evaluation strategy and (ii) compute the quality metrics on the results returned by the recommendation algorithm.
