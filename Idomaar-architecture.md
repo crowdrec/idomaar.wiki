@@ -18,6 +18,8 @@ Th orchestrator is in charge of controlling the stream of data sent to the compu
 # The evaluator
 The **Evaluator** is the component that contains the logic required to evaluate the recommendation algorithms. In particular, the evaluator is able to (i) split the dataset according to a certain evaluation strategy and (ii) compute the quality metrics on the results returned by the recommendation algorithm.
 
+Additional details about the evaluation logic are described in [recommender evaluation](Recommender-evaluation).
+
 The evaluator consists of two modules: 
 * the *splitting module* separates the data into training and test sets.
 * the *evaluation module* computes quality and performance metrics over the experiment output.
