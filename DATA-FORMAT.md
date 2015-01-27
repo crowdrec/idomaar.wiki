@@ -1,3 +1,5 @@
+# Data model
+
 The data container contains all datasets available in the reference framework. A dataset will be represented by a multi-graph a set of nodes "*entities*" and edges "*relations*
 The multi-graph structure allows the efficient representation of any relation between entities.
 The data model supports complex annotations for nodes and edges stored as JSON objects.
@@ -50,7 +52,7 @@ We define that the user has explicitly rated the movie.
 
 
 
-## Output format
+# Output format
 The recommender algorithms should provide the recommendations in the TSV/JSON format that is similar to the format used for the input data.
 The recommendations for each request are stored in one line. Each line consists of 6 columns, separated by a <TAB> character.
 
