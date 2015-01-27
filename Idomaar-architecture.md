@@ -2,8 +2,8 @@ Idomaar architecture
 Idomaar framework consists of four main components: 
 * the [**orchestrator**](#the-orchestrator)
 * the [**evaluator**](#the-evaluator)
-* the [**data container**](the-data-container)
-* the [**computing enviroment**](the-computing-environment)
+* the [**data container**](#the-data-container)
+* the [**computing enviroment**](#the-computing-environment)
 
 # The computing environment
 The computing environment consists of the code able to serve recommendation requests. The computing enviroments implements the recommendation algorithm to be experimented. Practically, the computing enviroment consists of a virtual machine that implements the code to serve recommendations. The computing environment communicates with the orchestrtor through two different publish-subscribe channels:
