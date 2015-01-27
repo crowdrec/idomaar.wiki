@@ -1,4 +1,4 @@
-* [**Idomaar**]( )
+* [**Idomaar**](https://github.com/crowdrec/idomaar/wiki/)
     * [**Architecture**](Idomaar-architecture)
     * [**Evaluation process**](Idomaar-evaluation-process)
     * [**Data format**](DATA-FORMAT)
