@@ -23,9 +23,7 @@ During the task **on-line evaluation**, the [orchestrator](Idomaar-architecture#
 
 The recommendation output contains all the information required later by the evaluator to compute both quality and performance metrics.
 
-When all on-line streaming data have been streamed to the [computing environment](Idomaar-architecture#the-computing-environment), the [orchestrator](Idomaar-architecture#the-orchestrator) notifies the computing environment 
-
- (through the control channel, message '_FINALIZE_') the computing environment that the experiment has completed and waits for its acknowledge (through the control channel, message '_OK_') to conclude the data streaming task. The [computing environment](Idomaar-architecture#the-computing-environment) will eventually process the last data available in the data streaming channel until it reads the '_EOF_' message. At this point the computing environment can send the ack message to the [orchestrator](Idomaar-architecture#the-orchestrator) notifying that it has completed processing all received data.
+The [computing environment](Idomaar-architecture#the-computing-environment) terminates when it reads the end of stream message (through the data streaming channel, '_EOF_' message). At this point, the [computing environment](Idomaar-architecture#the-computing-environment) notifies the [orchestrator](Idomaar-architecture#the-orchestrator) (through the control channel, '_FINISH_' message) that it has completed processing all received data.
 
 At the end of this phase, the [computing environment](Idomaar-architecture#the-computing-environment) can be shut down.
 
