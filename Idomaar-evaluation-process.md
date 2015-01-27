@@ -1,4 +1,7 @@
-Idomaar allows evaluating recommendation tasks via a three-phase process: data splitting, data streaming, result evaluation.
+Idomaar allows evaluating recommendation tasks via a three-phase process: 
+* [**data splitting**](#data-splitting)
+* [**data streaming**](#data-streaming)
+* [**result evaluation**](#result-evaluation)
 
 # Data splitting
 Data splitting creates the data required to run the experiment. An input dataset is processed and split into two main sets: batch training data and on-line streaming data.
