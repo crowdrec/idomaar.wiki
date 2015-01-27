@@ -12,6 +12,8 @@ The computing environment consists of the code able to serve recommendation requ
 
 Experimenting with Idomaar essentially means configuring a computing environment that deploys a recommendation algorithms. The only requirement is that the computing enviroment must be able to communicate with the orchestrator through the _data streaming channel_ (i.e., it has to implement an Apache Kafka consumer) and the _control channel_ (i.e., it has to implement either a ZeroMQ or a HTTP interface).
 
+Idomaar uses the specified settings to start a virtual machine with the configured components (e.g., the libraries required by the software implementing the recommendation algorithms). 
+
 # The orchestrator 
 Th orchestrator is in charge of controlling the stream of data sent to the computing environment in order to handle: batch bootstrapping, on-line data streaming, on-line recommendation request, and collection of the recommendation output.
 
