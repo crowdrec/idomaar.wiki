@@ -10,9 +10,13 @@ The computing environment consists of the code able to serve recommendation requ
 * A **data streaming channel** - consisting in an Apache **Kafka** connector (subscribed to the topic '_data_') - It is dedicated to receive the entities and relations forming the available knowledge (e.g., used to train the recommendation algorithm). It is a unidirectional channel, where data are streamed from the orchestrator to the computing environment.
 * A **control channel** - consisting in a **ZeroMQ** connector or, alternatively, a **HTTP** connector - dedicated to the exchange of control messages such as: the orchestrator sends a recommendation request, the computing environment notifies it is ready to serve recommendations, the computing environment replies to a recommendation request. Differently from the data streaming channel, the control channel is bidirectional.
 
-Experimenting with Idomaar essentially means configuring a computing environment that deploys a recommendation algorithms. The only requirement is that the computing enviroment must be able to communicate with the orchestrator through the _data streaming channel_ (i.e., it has to implement an Apache Kafka consumer) and the _control channel_ (i.e., it has to implement either a ZeroMQ or a HTTP interface).
+### The computing environment in practice
+Experimenting with Idomaar essentially means **defining a computing environment** that deploys a recommendation algorithm. The computing environment must be able to communicate with the orchestrator through the _data streaming channel_ (i.e., it has to implement an Apache Kafka consumer that is subscribed to the topic '_data_') and the _control channel_ (i.e., it has to implement either a ZeroMQ or a HTTP interface).
 
+The computing enviroment is defined in terms of **Vagrant/Puppet configurations**, so that it can be automatically provisioned. 
 Idomaar uses the specified settings to start a virtual machine with the configured components (e.g., the libraries required by the software implementing the recommendation algorithms). 
+
+Example of configurations can be found in **!!TBD!!**.
 
 # The orchestrator 
 Th orchestrator is in charge of controlling the stream of data sent to the computing environment in order to handle: batch bootstrapping, on-line data streaming, on-line recommendation request, and collection of the recommendation output.
