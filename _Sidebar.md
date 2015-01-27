@@ -1,1 +1,1 @@
-* Home
+* [**Idomaar architecture**](Idomaar-architecture)
