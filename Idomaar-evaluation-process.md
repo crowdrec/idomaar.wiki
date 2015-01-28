@@ -17,6 +17,8 @@ At the end of this phase, the [orchestrator](Idomaar-architecture#the-orchestrat
 # Data streaming
 The data streaming consists of two main sequential tasks: [computing environment](Idomaar-architecture#the-computing-environment) bootstrapping and on-line evaluation.
 
+![Data streaming - sequence diagram](https://raw.githubusercontent.com/crowdrec/idomaar/master/documentation/idomaar-sequence.png)
+
 In the fist task - **computing environment bootstrapping** - the [orchestrator](Idomaar-architecture#the-orchestrator) notifies the [computing environment](Idomaar-architecture#the-computing-environment) (through the control channel, '_TRAIN_' message) that bootstrapping phase is starting. 
 Therefore, the [orchestrator](Idomaar-architecture#the-orchestrator) reads the batch training data and sends it to the [computing environment](Idomaar-architecture#the-computing-environment) (through the data streaming channel, Kafka '_data_' topic). 
 The [computing environment](Idomaar-architecture#the-computing-environment) notifies the [orchestrator](Idomaar-architecture#the-orchestrator) ('_OK_' message) as soon as it is ready to provide recommendation, the [computing environment](Idomaar-architecture#the-computing-environment) can be aware that data is finished as soon as it receive from the queue the 'EOF' message. At this point the bootstrapping/train step is finished. 
