@@ -62,6 +62,7 @@ The recommendations for each request are stored in one line. Each line consists 
 * *request_timestamp*, a `long` value based on the Unix epoch time format, e.g., `1404910899`
 * *request_properties*, a JSON-formatted `string`, e.g., `{"device":["smartphone", "android"], "location":"home"}`
 * *recomm_properties*, a JSON-formatted `string`, e.g.,  `{ "explanation":"suggested by your close friends"}`
+* *response_timestamp*, a `long` value based on the Unix epoch time format, e.g., `1404910899`
 * *linked_entities*, the predicted recommendations might annotated with a score, a JSON-formatted `string`, e.g., `[{"id":"movie:2001","rating":3.8,"rank":3}, {"id":"movie:2002","rating":4.3,"rank":1}, {"id":"movie:2003","rating":4,"rank":2,"explanation":{"reason":"you like","entity":"movie:2004"}}]`
 
 In order to minimize the overhead when benchmarking recommender algorithms, the output format might simplified to match the interface of the evaluator (e.g. [RiVal project](https://github.com/recommenders/rival/) )
