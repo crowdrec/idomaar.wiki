@@ -3,3 +3,4 @@
     * [Evaluation process](Idomaar-evaluation-process)
     * [Data format](DATA-FORMAT)
 * [**Evaluation**](Recommender-evaluation)
+    * [How to use eval.py] (https://github.com/crowdrec/idomaar/wiki/How-to-use-eval.py)
