@@ -65,6 +65,12 @@ The recommendations for each request are stored in one line. Each line consists 
 * *response_time*, a `long` value 
 * *linked_entities*, the predicted recommendations might annotated with a score, a JSON-formatted `string`, e.g., `[{"id":"movie:2001","rating":3.8,"rank":3}, {"id":"movie:2002","rating":4.3,"rank":1}, {"id":"movie:2003","rating":4,"rank":2,"explanation":{"reason":"you like","entity":"movie:2004"}}]`
 
+### Output for evaluation
+the eval.py script needs as input:
+
+recommendation	recID	ts	{"reclen":5, "expected": {"evidences":[{"evidence":{"type":"rating","value":3}, "subject": {"type": "user", "id": 27}, "object": {"type": "movie", "id": "1024648"}},{"evidence":{"type":"purchase","value":1}, "subject": {"type": "user", "id": 27}, "object": {"type": "movie", "id": "1623205"}}]}}	reccomendation time	{}	[{"id":"1702439","rating":"7.5554733","rank":"1"},{"id":"1623205","rating":"7.3246436","rank":"2"},{"id":"1024648","rating":"7.1299243","rank":"3"},{"id":"1351685","rating":"6.6666665","rank":"4"},{"id":"1371111","rating":"6.464102","rank":"5"}]
+
+
 In order to minimize the overhead when benchmarking recommender algorithms, the output format might simplified to match the interface of the evaluator (e.g. [RiVal project](https://github.com/recommenders/rival/) )
 
 
