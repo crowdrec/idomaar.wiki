@@ -11,4 +11,3 @@ e.g.:
  *  `{'mode':'precision@N', 'NList': [1,2,5,...]}`
  *  `{'mode':'precision'}`
  *  `{'mode':'recall@N', 'NList': [1,2,5,...]}`
- *  `{'mode':'recall'}`
