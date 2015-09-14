@@ -29,6 +29,10 @@ An example of workflow is:
 
 Notifications between the CE and OR are sent as either ZMQ or HTTP messages, depending on which protocol the recommender has implemented. Streaming is achieved using Kafka. However, for recommendation requests the actual communication is still done using ZMQ/HTTP (a Flume interceptor converts the requests from the Kafka stream to ZMQ/HTTP requests).
 
+See the diagram below for an overview of how the OR interacts with other parts of the system.
+
+![Overview of the Idomaar architecture](https://raw.githubusercontent.com/crowdrec/idomaar/master/documentation/idomaar-overview.png)
+
 # The evaluator
 The **Evaluator** is the component that contains the logic required to evaluate the recommendation algorithms. In particular, the evaluator is able to (i) split the dataset according to a certain evaluation strategy and (ii) compute the quality metrics on the results returned by the recommendation algorithm.
 
