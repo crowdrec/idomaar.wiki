@@ -13,7 +13,7 @@ Assuming ROOTDIR is the directory where you unzipped the Idomaar package.
 `vagrant up`
 
 2. Execute the Orchestrator 
-The evaluation can be executed with:
+The evaluation can be executed with:   
 `./idomaar.sh --new-topic --comp-env-address tcp://0MQHOSTNAME:0MQPORT --training-uri TRAINING_URI --test-uri TEST_URI`   
 
 --new-topic create the topic in Kafka orchestrator   
