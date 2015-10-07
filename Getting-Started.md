@@ -13,10 +13,33 @@ Assuming ROOTDIR is the directory where you unzipped the Idomaar package.
 1. Start the computing environment, a simplified computing environment using 0MQ interface can be run with:   
 `cd ROOTDIR/computingenvironments/01.linux/01.centos/01.mahout `   
 `vagrant up`
+start the recommendation engine on the computing environment:   
+`vagrant ssh -c 'sudo /vagrant/algorithms/01.example/itembasedrec.sh start'`
 
 2. Execute the Orchestrator 
 The template evaluation, with Mahout and MovieTweetings data,  can be executed with:   
-`bash ./idomaar.sh --new-topic --comp-env-address tcp://192.168.22.100:2760 --training-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/training/data.dat --test-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/test/data.dat $@`   
+`cd ROOTDIR`   
+`bash ./idomaar.sh --new-topic --comp-env-address tcp://192.168.22.100:2760 --training-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/training/data.dat --test-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/test/data.dat`   
+
+3. Evaluation result  
+At the end of the process you should be able to see the evaluation result like the following:   
+INFO     [datastream] Mode: recall@N
+INFO     [datastream] Number of total elements in the GT: 26
+INFO     [datastream] Recall@1: 0.153846153846
+INFO     [datastream] Recall@2: 0.153846153846
+INFO     [datastream] Recall@5: 0.230769230769
+INFO     [datastream] Recall@10: 0.230769230769
+INFO     [datastream] 
+INFO     [datastream] Mode: precision
+INFO     [datastream] Precision: 0.0566037735849
+INFO     [datastream] 
+INFO     [datastream] Mode: precision@N
+INFO     [datastream] Precision@1: 0.153846153846
+INFO     [datastream] Precision@2: 0.0769230769231
+INFO     [datastream] Precision@5: 0.0461538461538
+INFO     [datastream] Precision@10: 0.0230769230769
+
+
 
 The generic command line command is:   
 `./idomaar.sh --new-topic --comp-env-address tcp://0MQHOSTNAME:0MQPORT --training-uri TRAINING_URI --test-uri TEST_URI`   
