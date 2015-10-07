@@ -25,7 +25,7 @@ The evaluation can be executed with:
 for the Mahout computing environment and MovieTweetings data an example execution is:   
 `exec ./idomaar.sh --new-topic --comp-env-address tcp://192.168.22.100:2760 --training-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/training/data.dat --test-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/test/data.dat $@`
 
-3. Troubleshooting   
-### Error "setting certificate verify locations:" on Ubuntu linux
+### Troubleshooting   
+**Error "setting certificate verify locations:" on Ubuntu linux**
 This error can be resolved with the following command:
 ` sudo cp -s /etc/ssl/certs/ca-certificates.crt /etc/pki/tls/certs/ca-bundle.crt`   
