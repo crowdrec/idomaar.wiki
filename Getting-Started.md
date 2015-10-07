@@ -5,7 +5,8 @@ Install Vagrant from [https://www.vagrantup.com/] and VirtualBox from [https://w
 ### Download and extract the latest version of Idomaar
 Access https://github.com/crowdrec/idomaar/releases, download the package and unzip the content
 
-### Run a full evaluation 
+### Run a full example evaluation
+The first full execution can take up to 1 hour, depending on the internet connection speed.   
 Assuming ROOTDIR is the directory where you unzipped the Idomaar package.
 
 1. Start the computing environment, a simplified computing environment using 0MQ interface can be run with:   
