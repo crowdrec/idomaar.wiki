@@ -1,5 +1,6 @@
 ### Idomaar prerequisites
-Install Vagrant from [https://www.vagrantup.com/] and VirtualBox from [https://www.virtualbox.org/]
+Install Vagrant from [https://www.vagrantup.com/] and VirtualBox from [https://www.virtualbox.org/].   
+On linux system use the provided packages on "www.vagrantup.com" site, don't use the vagrant provided with standard repo.
 
 
 ### Download and extract the latest version of Idomaar
@@ -27,5 +28,5 @@ for the Mahout computing environment and MovieTweetings data an example executio
 
 ### Troubleshooting   
 **Error "setting certificate verify locations:" on Ubuntu linux**
-This error can be resolved with the following command:
+This error can be resolved with the following command:   
 ` sudo cp -s /etc/ssl/certs/ca-certificates.crt /etc/pki/tls/certs/ca-bundle.crt`   
