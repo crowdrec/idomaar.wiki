@@ -2,6 +2,7 @@
 Install Vagrant from [https://www.vagrantup.com/] and VirtualBox from [https://www.virtualbox.org/].   
 On linux system use the provided packages on "www.vagrantup.com" site, don't use the vagrant provided with standard repo.
 
+On windows machine you should install git-shell in order to be able to run the ssh command.   
 
 ### Download and extract the latest version of Idomaar
 Access https://github.com/crowdrec/idomaar/releases, download the package and unzip the content
@@ -23,7 +24,7 @@ The template evaluation, with Mahout and MovieTweetings data,  can be executed w
 for linux:     
 `bash ./idomaar.sh --new-topic --comp-env-address tcp://192.168.22.100:2760 --training-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/training/data.dat --test-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/test/data.dat`   
 
-for windows:   
+for windows (run it inside git-shell or other shell with ssh command):   
 `.\idomaar.bat --new-topic --comp-env-address tcp://192.168.22.100:2760 --training-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/training/data.dat --test-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/test/data.dat`   
 
 3. Evaluation result  
