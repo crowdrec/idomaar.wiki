@@ -30,21 +30,15 @@ for windows (run it inside git-shell or other shell with ssh command):
 3. Evaluation result  
 At the end of the process you should be able to see the evaluation result like the following:   
 `INFO     [datastream] Mode: recall@N`   
-`INFO     [datastream] Number of total elements in the GT: 26`   
-`INFO     [datastream] Recall@1: 0.153846153846`   
-`INFO     [datastream] Recall@2: 0.153846153846`   
-`INFO     [datastream] Recall@5: 0.230769230769`   
-`INFO     [datastream] Recall@10: 0.230769230769`   
-`INFO     [datastream] `   
+`INFO     [datastream] Number of total elements in the GT: ...`   
+`...`   
+`...`   
 `INFO     [datastream] Mode: precision`   
-`INFO     [datastream] Precision: 0.0566037735849`   
-`INFO     [datastream] `   
+`INFO     [datastream] Precision: ...`   
 `INFO     [datastream] Mode: precision@N`   
-`INFO     [datastream] Precision@1: 0.153846153846`   
-`INFO     [datastream] Precision@2: 0.0769230769231`   
-`INFO     [datastream] Precision@5: 0.0461538461538`   
-`INFO     [datastream] Precision@10: 0.0230769230769`   
-
+`INFO     [datastream] Precision@1: ...`   
+`...`   
+`...`   
 
 
 The generic command line command is:   
