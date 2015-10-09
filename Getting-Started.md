@@ -11,23 +11,23 @@ Access https://github.com/crowdrec/idomaar/releases, download the package and un
 The first full execution can take up to 1 hour, depending on the internet connection speed.   
 Assuming ROOTDIR is the directory where you unzipped the Idomaar package.
 
-1.** Start the computing environment**, a simplified computing environment using 0MQ interface can be run with:   
+1. **Start the computing environment**   
+ a simplified computing environment using 0MQ interface can be run with:   
 `cd ROOTDIR/computingenvironments/01.linux/01.centos/01.mahout `   
 `vagrant up`
-**start the recommendation engine** on the computing environment:     
+
+2. **start the recommendation engine** on the computing environment:     
 `vagrant ssh -c 'sudo /vagrant/algorithms/01.example/itembasedrec.sh start'`
 
-2. Execute the Orchestrator 
+3. **Execute the Orchestrator**
 The template evaluation, with Mahout and MovieTweetings data,  can be executed with:   
-`cd ROOTDIR` 
-
-for linux or bash on windows:     
+`cd ROOTDIR`    
+For linux or bash on windows:     
 `bash ./idomaar.sh --new-topic --comp-env-address tcp://192.168.22.100:2760 --training-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/training/data.dat --test-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/test/data.dat`   
-
-for windows (run it inside git-shell or other shell with ssh command):   
+For windows (run it inside git-shell or other shell with ssh command):     
 `.\idomaar.bat --new-topic --comp-env-address tcp://192.168.22.100:2760 --training-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/training/data.dat --test-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/test/data.dat`   
 
-**Evaluation result ** 
+4. **Evaluation result**   
 At the end of the process you should be able to see the evaluation result like the following:   
 `INFO     [datastream] Mode: recall@N`   
 `INFO     [datastream] Number of total elements in the GT: ...`   
