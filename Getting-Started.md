@@ -14,7 +14,7 @@ Assuming ROOTDIR is the directory where you unzipped the Idomaar package.
 1. Start the computing environment, a simplified computing environment using 0MQ interface can be run with:   
 `cd ROOTDIR/computingenvironments/01.linux/01.centos/01.mahout `   
 `vagrant up`
-start the recommendation engine on the computing environment:   
+start the recommendation engine on the computing environment:     
 `vagrant ssh -c 'sudo /vagrant/algorithms/01.example/itembasedrec.sh start'`
 
 2. Execute the Orchestrator 
