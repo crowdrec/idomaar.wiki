@@ -52,7 +52,7 @@ The generic command line command is:
  
 --new-topic create the topic in Kafka orchestrator   
 --comp-env-address is the hostname and port of the 0MQ instance of the computing environment   
---training-uri URI fir training data in idomaar format   
+--training-uri URI for training data in idomaar format   
 --test-uri URI for test data in Idomaar format   
 
 ### Troubleshooting   
