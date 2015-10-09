@@ -21,7 +21,7 @@ start the recommendation engine on the computing environment:
 The template evaluation, with Mahout and MovieTweetings data,  can be executed with:   
 `cd ROOTDIR` 
 
-for linux:     
+for linux or bash on windows:     
 `bash ./idomaar.sh --new-topic --comp-env-address tcp://192.168.22.100:2760 --training-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/training/data.dat --test-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/test/data.dat`   
 
 for windows (run it inside git-shell or other shell with ssh command):   
