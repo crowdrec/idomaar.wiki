@@ -31,17 +31,30 @@ For windows (run it inside git-shell or other shell with ssh command):
 Prerequisites to run the Idomaar on aws:
 - switch to "aws" branch with `git checkout aws`
 - obtain your secret/access key (generate it from IAM console)
+- create a .pem key for access your machine and make it accessible from your launching environment
 
-You have the option of use the prebuilt images (AMI) publicly avaiable on Oregon or to provision the instance starting from an Ubuntu image.
+You have the option of use the prebuilt images (AMI) publicly available on Oregon or to provision the instance starting from an Ubuntu image, default behaviour is to startup a basic Ubuntu image, if you want to start from a pre-built image (and speedup the process) use the following environment variable:   
+AMI_PREBUILT=true
+
+You can modify, if needed, KEYPAIR_NAME, REGION and INSTANCE_TYPE directly on Vagrantfile.
   
-
 
 1. **Start the computing environment**   
  a simplified computing environment using 0MQ interface can be run with:   
 `cd ROOTDIR/computingenvironments/01.linux/01.centos/01.mahout `   
-`vagrant up`
+`AMI_PREBUILT=true AWS_ACCESS_KEY_ID=<<YOUR ACCESS KEY>> AWS_SECRET_ACCESS_KEY=<<YOUR SECRET KEY>> AWS_PRIVATEKEY_PATH=~/PUBLICKEY.pem vagrant up`
 
-TODO
+Retrieve the IP of the created machines.  
+
+2. **start the recommendation engine** on the computing environment:     
+`AMI_PREBUILT=true AWS_ACCESS_KEY_ID=<<YOUR ACCESS KEY>> AWS_SECRET_ACCESS_KEY=<<YOUR SECRET KEY>> AWS_PRIVATEKEY_PATH=~/PUBLICKEY.pem  vagrant ssh -c 'sudo /vagrant/algorithms/01.example/itembasedrec.sh start'`   
+
+3. **Execute the Orchestrator**
+The template evaluation, with Mahout and MovieTweetings data,  can be executed with:   
+`cd ROOTDIR`    
+ 
+bash ./idomaar.sh --new-topic --comp-env-address tcp://<<COMPUTING_ENV_IP>>:2760 --training-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/training/data.dat --test-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/test/data.dat`   
+Where COMPUTING_ENV_IP is the one retrieved at step 2,   
 
 4. **Evaluation result**   
 At the end of the process you should be able to see the evaluation result like the following:   
