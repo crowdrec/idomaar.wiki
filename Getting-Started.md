@@ -28,6 +28,19 @@ For windows (run it inside git-shell or other shell with ssh command):
 `.\idomaar.bat --new-topic --comp-env-address tcp://192.168.22.100:2760 --training-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/training/data.dat --test-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/test/data.dat`   
 
 ### Run a full example evaluation: Amazon AWS   
+Prerequisites to run the Idomaar on aws:
+- switch to "aws" branch with `git checkout aws`
+- obtain your secret/access key (generate it from IAM console)
+
+You have the option of use the prebuilt images (AMI) publicly avaiable on Oregon or to provision the instance starting from an Ubuntu image.
+  
+
+
+1. **Start the computing environment**   
+ a simplified computing environment using 0MQ interface can be run with:   
+`cd ROOTDIR/computingenvironments/01.linux/01.centos/01.mahout `   
+`vagrant up`
+
 TODO
 
 4. **Evaluation result**   
