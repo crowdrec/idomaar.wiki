@@ -42,7 +42,7 @@ You can modify, if needed, KEYPAIR_NAME, REGION and INSTANCE_TYPE directly on Va
 1. **Start the computing environment**   
  a simplified computing environment using 0MQ interface can be run with:   
 `cd ROOTDIR/computingenvironments/01.linux/01.centos/01.mahout `   
-`AMI_PREBUILT=true AWS_ACCESS_KEY_ID=<<YOUR ACCESS KEY>> AWS_SECRET_ACCESS_KEY=<<YOUR SECRET KEY>> AWS_PRIVATEKEY_PATH=~/PUBLICKEY.pem vagrant up`
+`AMI_PREBUILT=true AWS_ACCESS_KEY_ID=<<YOUR ACCESS KEY>> AWS_SECRET_ACCESS_KEY=<<YOUR SECRET KEY>> AWS_PRIVATEKEY_PATH=~/PUBLICKEY.pem vagrant up --provider=aws`
 
 Retrieve the IP of the created machines.  
 
@@ -51,8 +51,9 @@ Retrieve the IP of the created machines.
 
 3. **Execute the Orchestrator**
 The template evaluation, with Mahout and MovieTweetings data,  can be executed with:   
-`cd ROOTDIR`    
- 
+`cd ROOTDIR/datastreammanager`    
+`AMI_PREBUILT=true AWS_ACCESS_KEY_ID=<<YOUR ACCESS KEY>> AWS_SECRET_ACCESS_KEY=<<YOUR SECRET KEY>> AWS_PRIVATEKEY_PATH=~/PUBLICKEY.pem  vagrant up --provider=aws`    
+`cd ROOTDIR`     
 bash ./idomaar.sh --new-topic --comp-env-address tcp://<<COMPUTING_ENV_IP>>:2760 --training-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/training/data.dat --test-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/test/data.dat`   
 Where COMPUTING_ENV_IP is the one retrieved at step 2,   
 
