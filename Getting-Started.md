@@ -5,9 +5,9 @@ On linux system use the provided packages on "www.vagrantup.com" site, don't use
 On windows machine you should install git-shell or other bash environment in order to be able to run the ssh command. You can use the "git bash" shell from https://git-scm.com/download/win.   
 
 ### Download and extract the latest version of Idomaar
-Access https://github.com/crowdrec/idomaar/releases, download the package and unzip the content
+Access https://github.com/crowdrec/idomaar/releases, download the package and unzip the content, you can run the framework both on a local Virtualbox and on Amazon AWS, the following paragraphs describe each of the two possibilities.   
 
-### Run a full example evaluation
+### Run a full example evaluation: Virtualbox
 The first full execution can take up to 1 hour, depending on the internet connection speed.   
 Assuming ROOTDIR is the directory where you unzipped the Idomaar package.
 
@@ -26,6 +26,9 @@ For linux or bash on windows:
 `bash ./idomaar.sh --new-topic --comp-env-address tcp://192.168.22.100:2760 --training-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/training/data.dat --test-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/test/data.dat`   
 For windows (run it inside git-shell or other shell with ssh command):     
 `.\idomaar.bat --new-topic --comp-env-address tcp://192.168.22.100:2760 --training-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/training/data.dat --test-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/test/data.dat`   
+
+### Run a full example evaluation: Amazon AWS   
+TODO
 
 4. **Evaluation result**   
 At the end of the process you should be able to see the evaluation result like the following:   
