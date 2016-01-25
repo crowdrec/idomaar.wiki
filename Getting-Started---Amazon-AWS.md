@@ -5,10 +5,9 @@ Assuming ROOTDIR is the directory where you unzipped the Idomaar package.
 
 
 Prerequisites to run the Idomaar on aws:
-- obtain your secret/access key (generate it from IAM console)
-- create a .pem key for access your machine and make it accessible from your launching environment
+- obtain your secret/access key (generate it from IAM console, http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSGettingStartedGuide/AWSCredentials.html)
+- create a .pem key for access your machine and make it accessible from your launching environment (http://docs.aws.amazon.com/gettingstarted/latest/wah/getting-started-prereq.html)
 - in order to be able to run the framework on AWS you should at least have the grants to use the Amazon EC2 services   
-
 
 You have the option of use the prebuilt images (AMI) publicly available on Oregon or to provision the instance starting from an Ubuntu image, default behaviour is to startup a basic Ubuntu image, if you want to start from a pre-built image (and speedup the process) use the following environment variable:   
 AMI_PREBUILT=true
