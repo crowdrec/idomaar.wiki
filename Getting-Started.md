@@ -4,28 +4,8 @@ On linux system use the provided packages on "www.vagrantup.com" site, don't use
 
 On windows machine you should install git-shell or other bash environment in order to be able to run the ssh command. You can use the "git bash" shell from https://git-scm.com/download/win.   
 
-### Download and extract the latest version of Idomaar
-Access https://github.com/crowdrec/idomaar/releases, download the package and unzip the content, you can run the framework both on a local Virtualbox and on Amazon AWS, the following paragraphs describe each of the two possibilities.   
-
-### Run a full example evaluation: Virtualbox
-The first full execution can take up to 1 hour, depending on the internet connection speed.   
-Assuming ROOTDIR is the directory where you unzipped the Idomaar package.
-
-1. **Start the computing environment**   
- a simplified computing environment using 0MQ interface can be run with:   
-`cd ROOTDIR/computingenvironments/01.linux/01.centos/01.mahout `   
-`vagrant up`   
-
-2. **start the recommendation engine** on the computing environment:     
-`vagrant ssh -c 'sudo /vagrant/algorithms/01.example/itembasedrec.sh start'`   
-
-3. **Execute the Orchestrator**
-The template evaluation, with Mahout and MovieTweetings data,  can be executed with:   
-`cd ROOTDIR`    
-For linux or bash on windows:     
-`bash ./idomaar.sh --new-topic --comp-env-address tcp://192.168.22.100:2760 --training-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/training/data.dat --test-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/test/data.dat`   
-For windows (run it inside git-shell or other shell with ssh command):     
-`.\idomaar.bat --new-topic --comp-env-address tcp://192.168.22.100:2760 --training-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/training/data.dat --test-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/test/data.dat`   
+The evaluation framework can be run both on local Vagrant installation or Amazon AWS, access the following pages for specific guides:   
+https://github.com/crowdrec/idomaar/wiki/Getting-Started---VirtualBox
 
 ### Run a full example evaluation: Amazon AWS   
 Prerequisites to run the Idomaar on aws:
