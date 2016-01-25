@@ -1,9 +1,6 @@
 ### Download and extract the latest version of Idomaar
 Access https://github.com/crowdrec/idomaar/releases/tag/3.1-aws, download the package and unzip the content.     
 
-Assuming ROOTDIR is the directory where you unzipped the Idomaar package.
-
-
 Prerequisites to run the Idomaar on aws:
 - obtain your secret/access key (generate it from IAM console, http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSGettingStartedGuide/AWSCredentials.html)
 - create a .pem key for access your machine and make it accessible from your launching environment (http://docs.aws.amazon.com/gettingstarted/latest/wah/getting-started-prereq.html)
@@ -14,6 +11,7 @@ AMI_PREBUILT=true
 
 You can modify, if needed, KEYPAIR_NAME, REGION and INSTANCE_TYPE directly on Vagrantfile.
   
+Assuming ROOTDIR is the directory where you unzipped the Idomaar package.
 
 1. **Start the computing environment**   
  a simplified computing environment using 0MQ interface can be run with:   
