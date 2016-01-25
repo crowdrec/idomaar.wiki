@@ -1,4 +1,6 @@
-### Run a full example evaluation: Virtualbox
+### Download and extract the latest version of Idomaar
+Access https://github.com/crowdrec/idomaar/releases/tag/3.1, download the package and unzip the content.     
+
 The first full execution can take up to 1 hour, depending on the internet connection speed.   
 Assuming ROOTDIR is the directory where you unzipped the Idomaar package.
 
