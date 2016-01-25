@@ -1,0 +1,1 @@
+https://github.com/crowdrec/idomaar/releases/tag/v3.1-aws
