@@ -5,9 +5,8 @@ On linux system use the provided packages on "www.vagrantup.com" site, don't use
 On windows machine you should install git-shell or other bash environment in order to be able to run the ssh command. You can use the "git bash" shell from https://git-scm.com/download/win.   
 
 The evaluation framework can be run both on local Vagrant installation or Amazon AWS, access the following pages for specific guides:   
-* https://github.com/crowdrec/idomaar/wiki/Getting-Started---VirtualBox
-* https://github.com/crowdrec/idomaar/wiki/Getting-Started---Amazon-AWS
-
+* [Virtualbox](https://github.com/crowdrec/idomaar/wiki/Getting-Started---VirtualBox)
+* [Amazon AWS](https://github.com/crowdrec/idomaar/wiki/Getting-Started---Amazon-AWS)
 
 ### Troubleshooting   
 **Error "setting certificate verify locations:" on Ubuntu linux**
