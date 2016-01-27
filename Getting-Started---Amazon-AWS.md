@@ -1,5 +1,5 @@
 ### Download and extract the latest version of Idomaar
-Access https://github.com/crowdrec/idomaar/releases/tag/3.1-aws, download the package and unzip the content.     
+Access https://github.com/crowdrec/idomaar/releases/tag/v3.1-aws, download the package and unzip the content.     
 
 Prerequisites to run the Idomaar on aws:
 - obtain your secret/access key (generate it from IAM console, http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSGettingStartedGuide/AWSCredentials.html)
