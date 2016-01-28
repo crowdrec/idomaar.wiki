@@ -1,6 +1,8 @@
 ### Idomaar prerequisites
 Install Vagrant from [https://www.vagrantup.com/] and VirtualBox from [https://www.virtualbox.org/].   
-On linux system use the provided packages on "www.vagrantup.com" site, don't use the vagrant provided with standard repo.
+On linux system use the provided packages on "www.vagrantup.com" site, don't use the vagrant provided with standard repo. We recommend vagrant 1.6.x.
+For the AWS-based Evaluation make sure that the vagrant-aws-plugin is installed ($ vagrant plugin install vagrant-aws)
+
 
 On windows machine you should install git-shell or other bash environment in order to be able to run the ssh command. You can use the "git bash" shell from https://git-scm.com/download/win.   
 
