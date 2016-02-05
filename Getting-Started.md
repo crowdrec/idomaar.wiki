@@ -1,7 +1,7 @@
 ### Idomaar prerequisites
 Install Vagrant from [https://www.vagrantup.com/] and VirtualBox from [https://www.virtualbox.org/].   
-On linux system use the provided packages on "www.vagrantup.com" site, don't use the vagrant provided with standard repo. We recommend vagrant 1.6.x.
-For the AWS-based Evaluation make sure that the vagrant-aws-plugin is installed (`$ vagrant plugin install vagrant-aws`). In addition it is usually required to run:
+On linux system use the provided packages on "www.vagrantup.com" site, don't use the vagrant provided with standard repo. We recommend vagrant 1.6.x.   
+For the AWS-based Evaluation make sure that the vagrant-aws-plugin is installed (`$ vagrant plugin install vagrant-aws`). In addition it is usually required to run:   
 `vagrant box add dummy https://github.com/mitchellh/vagrant-aws/raw/master/dummy.box`
 
 
