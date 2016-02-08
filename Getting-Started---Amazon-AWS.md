@@ -15,11 +15,7 @@ Assuming ROOTDIR is the directory where you unzipped the Idomaar package.
 
 1. **Start the computing environment**   
  a simplified computing environment using 0MQ interface can be run with:   
-`cd ROOTDIR/computingenvironments/01.linux/01.centos/01.mahout ` <br>
-`AMI_PREBUILT=true AWS_ACCESS_KEY_ID=<<YOUR ACCESS KEY>>` <br>
-`AWS_SECRET_ACCESS_KEY=<<YOUR SECRET KEY>>` <br>
-`AWS_PRIVATEKEY_PATH=~/PUBLICKEY.pem` <br>
-`vagrant up --provider=aws`
+`1. cd ROOTDIR/computingenvironments/01.linux/01.centos/01.mahout AMI_PREBUILT=true AWS_ACCESS_KEY_ID=<<YOUR ACCESS KEY>> AWS_SECRET_ACCESS_KEY=<<YOUR SECRET KEY>> AWS_PRIVATEKEY_PATH=~/PUBLICKEY.pem vagrant up --provider=aws`
 
 Retrieve the IP of the created machines.  
 
