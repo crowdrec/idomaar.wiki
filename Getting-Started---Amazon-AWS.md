@@ -20,18 +20,14 @@ Assuming ROOTDIR is the directory where you unzipped the Idomaar package.
 Retrieve the IP of the created machines.  
 
 2. **start the recommendation engine** on the computing environment:     
-`AMI_PREBUILT=true` <br>
-`AWS_ACCESS_KEY_ID=<<YOUR ACCESS KEY>>` <br>
-`AWS_SECRET_ACCESS_KEY=<<YOUR SECRET KEY>>` <br>
-`AWS_PRIVATEKEY_PATH=~/PUBLICKEY.pem` <br>
-`vagrant ssh -c 'sudo /vagrant/algorithms/01.example/itembasedrec.sh start'` <br> 
+`1. AMI_PREBUILT=true AWS_ACCESS_KEY_ID=<<YOUR ACCESS KEY>> AWS_SECRET_ACCESS_KEY=<<YOUR SECRET KEY>> AWS_PRIVATEKEY_PATH=~/PUBLICKEY.pem vagrant ssh -c 'sudo /vagrant/algorithms/01.example/itembasedrec.sh start'`
 
 3. **Execute the Orchestrator**
 The template evaluation, with Mahout and MovieTweetings data,  can be executed with:   
-`cd ROOTDIR/datastreammanager`    
-`AMI_PREBUILT=true AWS_ACCESS_KEY_ID=<<YOUR ACCESS KEY>> AWS_SECRET_ACCESS_KEY=<<YOUR SECRET KEY>> AWS_PRIVATEKEY_PATH=~/PUBLICKEY.pem vagrant up --provider=aws`    
-`cd ROOTDIR`     
-`AMI_PREBUILT=true AWS_ACCESS_KEY_ID=<<YOUR ACCESS KEY>> AWS_SECRET_ACCESS_KEY=<<YOUR SECRET KEY>> AWS_PRIVATEKEY_PATH=~/PUBLICKEY.pem ./idomaar.sh --new-topic --comp-env-address tcp://<<COMPUTING_ENV_IP>>:2760 --training-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/training/data.dat --test-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/test/data.dat`   
+`1. cd ROOTDIR/datastreammanager`    
+`2. AMI_PREBUILT=true AWS_ACCESS_KEY_ID=<<YOUR ACCESS KEY>> AWS_SECRET_ACCESS_KEY=<<YOUR SECRET KEY>> AWS_PRIVATEKEY_PATH=~/PUBLICKEY.pem vagrant up --provider=aws`    
+`3. cd ROOTDIR`     
+`4. AMI_PREBUILT=true AWS_ACCESS_KEY_ID=<<YOUR ACCESS KEY>> AWS_SECRET_ACCESS_KEY=<<YOUR SECRET KEY>> AWS_PRIVATEKEY_PATH=~/PUBLICKEY.pem ./idomaar.sh --new-topic --comp-env-address tcp://<<COMPUTING_ENV_IP>>:2760 --training-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/training/data.dat --test-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/test/data.dat`   
 Where COMPUTING_ENV_IP is the one retrieved at step 2.
 
 4. **Evaluation result**   
