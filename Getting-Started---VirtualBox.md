@@ -1,3 +1,6 @@
+### Dowmload and install Virtualbox   
+Download VirtualBox from [https://www.virtualbox.org/].   
+
 ### Download and extract the latest version of Idomaar
 Access https://github.com/crowdrec/idomaar/releases/tag/3.1, download the package and unzip the content.     
 
