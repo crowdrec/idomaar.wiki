@@ -58,6 +58,6 @@ The generic command line command is:
 ### Troubleshooting   
 **AWS authorization error**
 In order to decode, and visualize the description of the error, on linux you should use awscli console (python is a prerequisite):   
-`$ sudo pip install awscli`
-`$ aws configure`
-`$ aws sts decode-authorization-message --encoded-message `cat errorcode.txt``
+`$ sudo pip install awscli`   
+`$ aws configure`   
+`$ aws sts decode-authorization-message --encoded-message `cat errorcode.txt``   
