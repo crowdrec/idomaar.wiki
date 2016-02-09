@@ -1,3 +1,9 @@
+### Prerequisites   
+Make sure that the vagrant-aws-plugin is installed (`$ vagrant plugin install vagrant-aws`).    
+In addition it is usually required to run:   
+`vagrant box add dummy https://github.com/mitchellh/vagrant-aws/raw/master/dummy.box`
+
+
 ### Download and extract the latest version of Idomaar
 Access https://github.com/crowdrec/idomaar/releases/tag/v3.1-aws, download the package and unzip the content.     
 
