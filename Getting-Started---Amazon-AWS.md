@@ -56,7 +56,7 @@ The generic command line command is:
 --test-uri URI for test data in Idomaar format   
 
 ### Troubleshooting   
-**AWS authorization error   **
+## AWS authorization error
 In order to decode, and visualize the description of the error, on linux you should use awscli console (python is a prerequisite):   
 `$ sudo pip install awscli`
 `$ aws configure`
