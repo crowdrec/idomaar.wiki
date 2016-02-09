@@ -54,3 +54,10 @@ The generic command line command is:
 --comp-env-address is the hostname and port of the 0MQ instance of the computing environment   
 --training-uri URI for training data in idomaar format   
 --test-uri URI for test data in Idomaar format   
+
+### Troubleshooting   
+**AWS authorization error   **
+In order to decode, and visualize the description of the error, on linux you should use awscli console (python is a prerequisite):   
+`$ sudo pip install awscli`
+`$ aws configure`
+`$ aws sts decode-authorization-message --encoded-message `cat errorcode.txt``
