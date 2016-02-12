@@ -12,7 +12,10 @@ Prerequisites to run the Idomaar on aws:
 You have the option of use the prebuilt images (AMI) publicly available on Oregon or to provision the instance starting from an Ubuntu image, default behaviour is to startup a basic Ubuntu image, if you want to start from a pre-built image (and speedup the process) use the following environment variable:   
 AMI_PREBUILT=true
 
-You can modify, if needed, KEYPAIR_NAME, REGION and INSTANCE_TYPE directly on Vagrantfile.
+The following parameters can be overwritten using environment variables:   
+KEYPAIR_NAME: default value 'idomaar', it specify the key name, it has to be one of the key present in "Key pairs" under "Network & security" section of EC2 console.   
+REGION: default value 'us-west-2', it specify the region where the instance will be instantiated, list of available regions at http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html#concepts-available-regions   
+INSTANCE_TYPE: default value 't2.small', it specify the type of running instance, list of instance types at https://aws.amazon.com/ec2/instance-types/   
   
 Assuming ROOTDIR is the directory where you unzipped the Idomaar package.
 
