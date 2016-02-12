@@ -13,9 +13,9 @@ You have the option of use the prebuilt images (AMI) publicly available on Orego
 AMI_PREBUILT=true
 
 The following parameters can be overwritten using environment variables:   
-KEYPAIR_NAME: default value 'idomaar', it specify the key name, it has to be one of the key present in "Key pairs" under "Network & security" section of EC2 console.   
-REGION: default value 'us-west-2', it specify the region where the instance will be instantiated, list of available regions at http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html#concepts-available-regions   
-INSTANCE_TYPE: default value 't2.small', it specify the type of running instance, list of instance types at https://aws.amazon.com/ec2/instance-types/   
+**KEYPAIR_NAME**: default value 'idomaar', it specify the key name, it has to be one of the key present in "Key pairs" under "Network & security" section of EC2 console.   
+**REGION**: default value 'us-west-2', it specify the region where the instance will be instantiated, list of available regions at http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html#concepts-available-regions   
+**INSTANCE_TYPE**: default value 't2.small', it specify the type of running instance, list of instance types at https://aws.amazon.com/ec2/instance-types/   
   
 Assuming ROOTDIR is the directory where you unzipped the Idomaar package.
 
