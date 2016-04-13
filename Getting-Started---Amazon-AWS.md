@@ -37,8 +37,8 @@ The template evaluation, with Mahout and MovieTweetings data,  can be executed w
 Where COMPUTING_ENV_IP is the one retrieved at step 2.
 
 You can also use data from s3 using an s3 uri as in the following example:   
---training-uri s3://idomaar-demo/training-data.dat    
---test-uri s3://idomaar-demo/test-data.dat    
+--training-uri s3://idomaar-test/demo/training-data.dat    
+--test-uri s3://idomaar-test/demo/test-data.dat    
 
 4. **Evaluation result**   
 At the end of the process you should be able to see the evaluation result like the following:   
