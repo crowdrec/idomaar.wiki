@@ -36,6 +36,10 @@ The template evaluation, with Mahout and MovieTweetings data,  can be executed w
 `4. AMI_PREBUILT=true AWS_ACCESS_KEY_ID=<<YOUR ACCESS KEY>> AWS_SECRET_ACCESS_KEY=<<YOUR SECRET KEY>> AWS_PRIVATEKEY_PATH=~/PUBLICKEY.pem ./idomaar.sh --new-topic --comp-env-address tcp://<<COMPUTING_ENV_IP>>:2760 --training-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/training/data.dat --test-uri https://raw.githubusercontent.com/crowdrec/datasets/master/01.MovieTweetings/datasets/snapshots_10K/evaluation/test/data.dat`   
 Where COMPUTING_ENV_IP is the one retrieved at step 2.
 
+You can also use data from s3 using an s3 uri as in the following example:   
+--training-uri s3://idomaar-demo/training-data.dat    
+--test-uri s3://idomaar-demo/test-data.dat    
+
 4. **Evaluation result**   
 At the end of the process you should be able to see the evaluation result like the following:   
 `INFO     [datastream] Mode: recall@N`   
