@@ -2,5 +2,6 @@
     * [Architecture](Idomaar-architecture)
     * [Evaluation process](Idomaar-evaluation-process)
     * [Data format](DATA-FORMAT)
+    * [HTTP Interface](Python-HTTP-Interface-Usage)
 * [**Evaluation**](Recommender-evaluation)
     * [How to use eval.py] (https://github.com/crowdrec/idomaar/wiki/How-to-use-eval.py)
