@@ -4,7 +4,7 @@
 This template aims to make it easy to evaluate recommendation algorithms using a simple HTTP REST interface written in Python (version 3.x).
 
 ## Installation
-Follow the steps in **Installation** section of [usage.md](usage.md#installation) for basic installation instructions.
+Follow the steps in **Installation** section of [usage.md](https://github.com/crowdrec/idomaar/blob/master/usage.md#installation) for basic installation instructions.
 
 ## Using the HTTP template
 To let Idomaar evaluate your own recommendation algorithm using HTTP as transport protocol between the orchestrator and the computing environment, you have to let the server know how to fetch recommendations from your algorithm.
