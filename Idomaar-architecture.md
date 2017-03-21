@@ -19,7 +19,7 @@ Idomaar uses the specified settings to start a virtual machine with the configur
 Examples of configurations can be found in **!!TBD!!**.
 
 # The orchestrator 
-Th orchestrator is in charge of controlling the stream of data sent to the computing environment in order to handle: batch bootstrapping, on-line data streaming, on-line recommendation request, and collection of the recommendation output.
+The orchestrator is in charge of controlling the stream of data sent to the computing environment in order to handle: batch bootstrapping, on-line data streaming, on-line recommendation request, and collection of the recommendation output.
 
 An example of workflow is:
 * The CE is booting (e.g., the user has started a CE by running `vagrant up` in the `/computingenvironments/01.linux/01.centos/01.mahout` directory).
